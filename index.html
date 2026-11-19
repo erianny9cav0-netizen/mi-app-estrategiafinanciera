@@ -174,10 +174,9 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
     <button class="nav-btn active" onclick="show('resumen',this)">Resumen</button>
     <button class="nav-btn" onclick="show('gastos',this)">Gastos</button>
     <button class="nav-btn" onclick="show('flujo',this)">Flujo</button>
-    <button class="nav-btn" onclick="show('wohnung',this)">Wohnung</button>
     <button class="nav-btn" onclick="show('metas',this)">Metas</button>
     <button class="nav-btn" onclick="show('historial',this)">Historial</button>
-    <button class="nav-btn" onclick="show('sparplan',this)">Sparplan</button>
+    <button class="nav-btn" onclick="show('sparplan',this)">Altersvorsorge</button>
     <button class="nav-btn" onclick="show('cuentas',this)">Cuentas</button>
   </div>
 
@@ -197,10 +196,6 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         <div class="card">
           <div class="card-title">Estado de metas</div>
           <div class="prog-wrap">
-            <div class="prog-header"><span class="prog-label">3-Zimmer Dresden</span><span class="prog-nums" id="prog-woh-txt">— / 2.300€</span></div>
-            <div class="prog-bar"><div class="prog-fill" id="prog-woh" style="width:0%;background:var(--blue)"></div></div>
-          </div>
-          <div class="prog-wrap">
             <div class="prog-header"><span class="prog-label">Fondo de Abundancia</span><span class="prog-nums" id="prog-fe-txt">— / 1.482€</span></div>
             <div class="prog-bar"><div class="prog-fill" id="prog-fe" style="width:0%;background:var(--green)"></div></div>
           </div>
@@ -209,7 +204,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
             <div class="prog-bar"><div class="prog-fill" id="prog-ramon" style="width:0%;background:var(--amber)"></div></div>
           </div>
           <div class="prog-wrap">
-            <div class="prog-header"><span class="prog-label">Sparplan VWCE <span class="badge badge-blue" style="font-size:10px">live</span></span><span class="prog-nums" id="prog-sp-txt">— invertido</span></div>
+            <div class="prog-header"><span class="prog-label">Altersvorsorge <span class="badge badge-blue" style="font-size:10px">live</span></span><span class="prog-nums" id="prog-sp-txt">— aportado</span></div>
             <div class="prog-bar"><div class="prog-fill" id="prog-sp" style="width:0%;background:var(--purple)"></div></div>
           </div>
           <div class="prog-wrap">
@@ -221,7 +216,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="card-title">Distribución ingreso neto</div>
           <div class="chart-container"><canvas id="donutChart"></canvas></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
-            <span class="badge badge-purple">Sparplan 100€</span>
+            <span class="badge badge-purple">Altersvorsorge 100€</span>
             <span class="badge badge-green">FE 100€</span>
             <span class="badge badge-amber">Ramón 200€</span>
             <span class="badge badge-blue">Sozialamt 392,79€</span>
@@ -242,25 +237,25 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
               <div class="tl-dot" style="background:var(--green)"></div>
               <div class="tl-phase" style="color:var(--green)">✅ Completado</div>
               <div class="tl-period">Mar – Abr 2026</div>
-              <div class="tl-desc">Sparplan activo · FE 100€ · Wohnungssparen 357€ en curso</div>
+              <div class="tl-desc">Ahorro mensual activo · FE 100€ · Deuda Ramón 200€/mes</div>
             </div>
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--amber)"></div>
               <div class="tl-phase" style="color:var(--amber)">▶ Fase actual</div>
               <div class="tl-period">Abr – Sep 2026</div>
-              <div class="tl-desc">Acumular 2.300€ para 3-Zimmer · Buscar desde May · Deuda Ramón 200€/mes</div>
+              <div class="tl-desc">Construir Fondo de Abundancia · Deuda Ramón 200€/mes</div>
             </div>
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--blue)"></div>
-              <div class="tl-phase" style="color:var(--blue)">Meta Wohnung</div>
-              <div class="tl-period">Oct 2026</div>
-              <div class="tl-desc">3-Zimmer Löbtau/Plauen · Minijob vuelve al Sparplan → 460-500€/mes</div>
+              <div class="tl-phase" style="color:var(--blue)">Altersvorsorge</div>
+              <div class="tl-period">Por definir</div>
+              <div class="tl-desc">Contratar la Altersvorsorgeversicherung y activar el aporte mensual</div>
             </div>
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--purple)"></div>
               <div class="tl-phase" style="color:var(--purple)">Largo plazo</div>
               <div class="tl-period">2027+</div>
-              <div class="tl-desc">FE completado · Sparplan 500€/mes · Steuererklärung → 600-1.200€</div>
+              <div class="tl-desc">FE completado · Altersvorsorge en marcha · Steuererklärung → 600-1.200€</div>
             </div>
           </div>
         </div>
@@ -307,8 +302,8 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="flow-amount" style="color:var(--green)">−100€</div>
         </div>
         <div class="flow-item">
-          <div class="flow-icon" style="background:var(--purple-dim);color:var(--purple)">SP</div>
-          <div class="flow-body"><div class="flow-name">Sparplan VWCE</div><div class="flow-desc">Temporal bajo por Sozialamt · sube en Nov</div></div>
+          <div class="flow-icon" style="background:var(--purple-dim);color:var(--purple)">AV</div>
+          <div class="flow-body"><div class="flow-name">Altersvorsorgeversicherung</div><div class="flow-desc">Contrato por definir · reemplaza el Sparplan de TR</div></div>
           <div class="flow-amount" style="color:var(--purple)">−100€</div>
         </div>
         <div class="flow-item">
@@ -330,66 +325,12 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
       <div class="card">
         <div class="card-title">Post-mudanza · Nov 2026+</div>
         <div class="row"><div class="row-label">Sozialamt</div><div class="row-value green">Desaparece ✓</div></div>
-        <div class="row"><div class="row-label">Wohnung Jar (357,50€)</div><div class="row-value">→ Sparplan</div></div>
-        <div class="row"><div class="row-label">Sparplan sube a</div><div class="row-value green">460-500€/mes</div></div>
+        <div class="row"><div class="row-label">Minijob liberado (357,50€)</div><div class="row-value">→ Altersvorsorge</div></div>
+        <div class="row"><div class="row-label">Altersvorsorge sube a</div><div class="row-value green">460-500€/mes</div></div>
         <div class="row"><div class="row-label">Deuda Ramón</div><div class="row-value">200€/mes</div></div>
         <div class="row"><div class="row-label">🆕 Fondo Familiar</div><div class="row-value purple">50€/mes → Jar Familia</div></div>
         <div class="row"><div class="row-label">Nuevo alquiler (50%)</div><div class="row-value">465€/mes</div></div>
         <div class="row"><div class="row-label">DVB (transporte)</div><div class="row-value">63€/mes</div></div>
-      </div>
-    </div>
-
-    <!-- ═══ WOHNUNG ═══ -->
-    <div id="s-wohnung" class="section">
-      <div class="kpi-grid">
-        <div class="kpi blue"><div class="k-label">Tu Warmmiete</div><div class="k-value">465€</div><div class="k-sub">50% · Löbtau/Plauen</div></div>
-        <div class="kpi amber"><div class="k-label">Meta entrada</div><div class="k-value">2.300€</div><div class="k-sub">Kaution + mudanza</div></div>
-        <div class="kpi green"><div class="k-label">Ahorro acum.</div><div class="k-value" id="woh-acum">—</div><div class="k-sub">Wise Jar</div></div>
-        <div class="kpi"><div class="k-label">Plazo</div><div class="k-value">Oct 26</div><div class="k-sub">¡casi meta!</div></div>
-      </div>
-      <div class="card">
-        <div class="card-title">Progreso ahorro</div>
-        <div class="prog-wrap">
-          <div class="prog-header"><span class="prog-label">3-Zimmer Dresden</span><span class="prog-nums" id="woh-prog-txt">— / 2.300€</span></div>
-          <div class="prog-bar"><div class="prog-fill" id="woh-prog" style="width:0%;background:var(--blue)"></div></div>
-        </div>
-        <div style="margin-top:14px" id="woh-historial">
-          <div style="color:var(--text3);font-size:13px;text-align:center;padding:12px">Sincronizando...</div>
-        </div>
-        <div class="row" style="margin-top:8px"><div class="row-label">Restante para meta</div><div class="row-value amber" id="woh-restante">—</div></div>
-      </div>
-      <div class="section-label">Comparativa zonas</div>
-      <div class="card">
-        <div class="row">
-          <div class="row-label">Freital-Deuben<small>~75m² · 7,67€/m²</small></div>
-          <div style="text-align:right"><div class="row-value" style="font-size:13px">390€/50%</div><div class="badge badge-green" style="margin-top:4px">más barato</div></div>
-        </div>
-        <div class="row" style="background:var(--blue-dim);border-radius:8px;padding:10px;margin:4px -4px;border:1px solid rgba(91,142,255,0.2)">
-          <div class="row-label">Dresden-Löbtau ⭐<small>~78m² · 9€/m²</small></div>
-          <div style="text-align:right"><div class="row-value blue">465€/50%</div><div class="badge badge-blue" style="margin-top:4px">objetivo</div></div>
-        </div>
-        <div class="row">
-          <div class="row-label">Dresden-Plauen<small>~80m² · 10€/m²</small></div>
-          <div style="text-align:right"><div class="row-value" style="font-size:13px">525€/50%</div><div class="badge badge-amber" style="margin-top:4px">más caro</div></div>
-        </div>
-      </div>
-      <div class="section-label">Presupuesto entrada (tu 50%)</div>
-      <div class="card">
-        <div class="row"><div class="row-label">Kaution (3 × 700€)</div><div class="row-value">1.050€</div></div>
-        <div class="row"><div class="row-label">Primer mes Warmmiete</div><div class="row-value">465€</div></div>
-        <div class="row"><div class="row-label">Mudanza / transporte</div><div class="row-value">150€</div></div>
-        <div class="row"><div class="row-label">Muebles esenciales</div><div class="row-value">350€</div></div>
-        <div class="row"><div class="row-label">Imprevistos</div><div class="row-value">285€</div></div>
-        <div class="row"><div class="row-label">TOTAL</div><div class="row-value blue">2.300€</div></div>
-      </div>
-      <div class="section-label">Checklist Vermieter</div>
-      <div class="card">
-        <div class="row"><div class="row-label">Schufa limpia</div><div class="badge badge-green">✅ Las dos</div></div>
-        <div class="row"><div class="row-label">3 Gehaltsnachweise</div><div class="badge badge-amber">preparar</div></div>
-        <div class="row"><div class="row-label">Arbeitsvertrag</div><div class="badge badge-amber">preparar</div></div>
-        <div class="row"><div class="row-label">Mietschuldenfreiheit</div><div class="badge badge-amber">pedir</div></div>
-        <div class="row"><div class="row-label">Ingresos combinados</div><div class="row-value green">>4.400€ netos</div></div>
-        <div class="row"><div class="row-label">Iniciar búsqueda</div><div class="badge badge-blue">May 2026</div></div>
       </div>
     </div>
 
@@ -410,17 +351,6 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         <div class="row"><div class="row-label">Restante para meta</div><div class="row-value amber" id="fe-restante">—</div></div>
         <div class="row"><div class="row-label">Meses estimados</div><div class="row-value" id="fe-meses">—</div></div>
         <div class="row"><div class="row-label">Dónde</div><div class="row-value">TR Tagesgeld ~4%</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">3-Zimmer · Löbtau/Plauen (tu 50%)</div>
-        <div class="row"><div class="row-label">Meta total</div><div class="row-value">2.300€</div></div>
-        <div class="row"><div class="row-label">Acumulado real <span class="badge badge-blue" style="font-size:10px">live</span></div><div class="row-value green" id="woh-acum-metas">—</div></div>
-        <div class="row"><div class="row-label">Aportación mensual</div><div class="row-value blue">357€ (minijob)</div></div>
-        <div class="row"><div class="row-label">Dónde</div><div class="row-value">Wise Jar</div></div>
-        <div class="row"><div class="row-label">Tu warmmiete después</div><div class="row-value">~465€/mes</div></div>
-        <div class="row"><div class="row-label">Kaution tu parte</div><div class="row-value amber">~1.050€</div></div>
-        <div class="row"><div class="row-label">Plazo</div><div class="badge badge-green">Oct 2026</div></div>
       </div>
 
       <div class="section-label">Deudas</div>
@@ -452,14 +382,12 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
       </div>
 
 
-      <div class="section-label">Sparplan</div>
+      <div class="section-label">Altersvorsorge</div>
       <div class="card">
-        <div class="card-title">Sparplan VWCE <span class="badge badge-blue" style="font-size:10px">live</span></div>
+        <div class="card-title">Altersvorsorgeversicherung <span class="badge badge-blue" style="font-size:10px">live</span></div>
         <div class="row"><div class="row-label">Último mes registrado</div><div class="row-value blue" id="sp-mes-real-metas">—</div></div>
-        <div class="row"><div class="row-label">Saldo transferido acumulado</div><div class="row-value green" id="sp-saldo-real-metas">—</div></div>
-        <div class="row"><div class="row-label">Aportación actual</div><div class="row-value amber">50€/mes ⚡ temporal</div></div>
-        <div class="row"><div class="row-label">Meta Oct 2026+</div><div class="row-value purple">460-500€/mes</div></div>
-        <div class="row"><div class="row-label">ETF</div><div class="row-value" style="font-size:12px">VWCE · IE00B3RBWM25</div></div>
+        <div class="row"><div class="row-label">Saldo aportado acumulado</div><div class="row-value green" id="sp-saldo-real-metas">—</div></div>
+        <div class="row"><div class="row-label">Contrato</div><div class="badge badge-amber">por contratar</div></div>
       </div>
 
       <div class="section-label">Steuererklärung 2026</div>
@@ -488,10 +416,10 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
       </div>
     </div>
 
-    <!-- ═══ SPARPLAN ═══ -->
+    <!-- ═══ ALTERSVORSORGE (id: sparplan) ═══ -->
     <div id="s-sparplan" class="section">
       <div class="card">
-        <div class="card-title">Calculadora VWCE — 7% anual</div>
+        <div class="card-title">Calculadora Altersvorsorge</div>
         <div class="calc-field">
           <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Aportación mensual</label><span class="range-val" id="sp-val">100€</span></div>
           <input type="range" min="50" max="600" step="10" value="100" id="sp-range" oninput="updateSparplan()">
@@ -501,6 +429,12 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Años de inversión</label><span class="range-val" id="yr-val">10 años</span></div>
           <input type="range" min="1" max="30" step="1" value="10" id="yr-range" oninput="updateSparplan()">
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>1 año</span><span>30 años</span></div>
+        </div>
+        <div class="calc-field">
+          <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Rendimiento anual (supuesto)</label><span class="range-val" id="rate-val">3%</span></div>
+          <input type="range" min="0" max="8" step="0.5" value="3" id="rate-range" oninput="updateSparplan()">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>0%</span><span>8%</span></div>
+          <div style="font-size:11px;color:var(--text3);margin-top:6px">Supuesto editable: usa el rendimiento neto (tras costes) que indique tu oferta.</div>
         </div>
         <div class="calc-result">
           <div class="calc-result-grid">
@@ -515,18 +449,16 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         <div class="chart-container" style="height:160px;margin-top:16px"><canvas id="spChart"></canvas></div>
       </div>
       <div class="card">
-        <div class="card-title">VWCE — datos del ETF</div>
-        <div class="row"><div class="row-label">ISIN</div><div class="row-value" style="font-size:13px">IE00B3RBWM25</div></div>
-        <div class="row"><div class="row-label">Tipo</div><div class="row-value">Acumulativo</div></div>
-        <div class="row"><div class="row-label">TER anual</div><div class="row-value green">0,22%</div></div>
-        <div class="row"><div class="row-label">Diversificación</div><div class="row-value">+4.000 empresas</div></div>
-        <div class="row"><div class="row-label">Freistellungsauftrag</div><div class="badge badge-purple">1.000€/año</div></div>
+        <div class="card-title">Contrato — datos por definir</div>
+        <div class="row"><div class="row-label">Proveedor</div><div class="badge badge-amber">por elegir</div></div>
+        <div class="row"><div class="row-label">Tipo de contrato</div><div class="badge badge-amber">por definir</div></div>
+        <div class="row"><div class="row-label">Costes (Abschluss / gestión)</div><div class="badge badge-amber">comparar</div></div>
+        <div class="row"><div class="row-label">Garantía / rendimiento neto</div><div class="badge badge-amber">comparar</div></div>
       </div>
       <div class="card">
-        <div class="card-title">Plan por fases</div>
-        <div class="row"><div class="row-label">Ahora (Abr 2026)<small>activo</small></div><div class="row-value green">100€/mes</div></div>
-        <div class="row"><div class="row-label">Oct 2026+ — mudanza<small>minijob liberado</small></div><div class="row-value blue">460-500€/mes</div></div>
-        <div class="row"><div class="row-label">2027+ — FE completado</div><div class="row-value purple">500€+/mes</div></div>
+        <div class="card-title">Estado actual</div>
+        <div class="row"><div class="row-label">Cuenta Trade Republic<small>bloqueada por identificación</small></div><div class="badge badge-amber">no creada</div></div>
+        <div class="row"><div class="row-label">Altersvorsorgeversicherung<small>recibe el aporte del antiguo Sparplan</small></div><div class="badge badge-amber">por contratar</div></div>
       </div>
     </div>
 
@@ -549,7 +481,6 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="acc-info"><div class="acc-name">Wise — Jars</div><div class="acc-role">Cuenta de objetivos — cofre</div></div>
         </div>
         <div class="acc-body">
-          <div class="row"><div class="row-label">Jar 3-Zimmer Dresden<small>357€/mes · meta 2.300€</small></div><div class="row-value green">Oct 2026</div></div>
           <div class="row"><div class="row-label">Jar Buffer<small>sobrantes → colchón</small></div><div class="row-value">permanente</div></div>
           <div class="row"><div class="row-label">Regla</div><div class="badge badge-green">Solo sacar para la meta</div></div>
         </div>
@@ -557,12 +488,20 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
       <div class="acc-card" style="border-color:rgba(167,139,250,0.3)">
         <div class="acc-header" style="background:rgba(167,139,250,0.06)">
           <div class="acc-avatar" style="background:var(--purple-dim);color:var(--purple)">TR</div>
-          <div class="acc-info"><div class="acc-name">Trade Republic</div><div class="acc-role">Inversión + Fondo de Abundancia</div></div>
+          <div class="acc-info"><div class="acc-name">Trade Republic</div><div class="acc-role">Fondo de Abundancia (Tagesgeld)</div></div>
         </div>
         <div class="acc-body">
           <div class="row"><div class="row-label">Tagesgeld (Abundancia)<small>100€/mes · ~4%</small></div><div class="row-value green" id="cuentas-fe">— / 1.482€</div></div>
-          <div class="row"><div class="row-label">Sparplan VWCE<small>100€/mes · automatizado</small></div><div class="row-value purple">activo</div></div>
           <div class="row"><div class="row-label">Freistellungsauftrag</div><div class="badge badge-purple">1.000€/año</div></div>
+        </div>
+      </div>
+      <div class="acc-card" style="border-color:rgba(167,139,250,0.3)">
+        <div class="acc-header" style="background:rgba(167,139,250,0.06)">
+          <div class="acc-avatar" style="background:var(--purple-dim);color:var(--purple)">AV</div>
+          <div class="acc-info"><div class="acc-name">Altersvorsorgeversicherung</div><div class="acc-role">Ahorro a largo plazo — jubilación</div></div>
+        </div>
+        <div class="acc-body">
+          <div class="row"><div class="row-label">Estado</div><div class="badge badge-amber">por contratar</div></div>
           <div class="row"><div class="row-label">Regla</div><div class="badge badge-green">No tocar hasta 2035+</div></div>
         </div>
       </div>
@@ -576,7 +515,6 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
 <script>
 // ═══ CONFIG ═══
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyXnl21oTc2yYTV6Z-xpW3bGV_yl7UR_7q9jue92_42buyvWMLmPaosR7cB6fE2IMl2EQ/exec';
-const META_WOH   = 2300;
 const META_FE    = 1482;
 const META_RAMON = 8029.59;
 const META_FAM   = 1000;
@@ -664,8 +602,6 @@ async function loadGastos() {
     setEl('r-sync-time', new Date().toLocaleTimeString('es-DE',{hour:'2-digit',minute:'2-digit'}));
     setEl('fl-ingreso',  '+'+fmtE(d.ingreso));
     setEl('fl-resto',    '~'+fmtE(d.montoLibre));
-
-    // Wohnung se carga en tiempo real desde loadWohnung()
 
     // Cat bars con semáforos
     const cats = {};
@@ -894,63 +830,6 @@ async function loadHistorial() {
   }
 }
 
-// ═══ WOHNUNG LIVE ═══
-function applyWohnung(w) {
-  if (!w || w.error) return;
-  try {
-    const acum = w.wohnungAcum || 0;
-    const meta = 2300;
-    const pct  = Math.min(acum / meta, 1) * 100;
-    // KPI Wohnung tab
-    setEl('woh-acum', fmtE(acum));
-    setEl('woh-acum-metas', fmtE(acum));
-    // Resumen barra
-    setEl('prog-woh-txt', fmtE(acum) + ' / ' + fmtE(meta));
-    setW('prog-woh', pct);
-    // Wohnung tab barra
-    setEl('woh-prog-txt', fmtE(acum) + ' / ' + fmtE(meta));
-    setW('woh-prog', pct);
-    setEl('woh-restante', fmtE(Math.max(meta - acum, 0)));
-    // Historial dinámico
-    const container = document.getElementById('woh-historial');
-    if (container) {
-      const meses = w.wohnungMeses || [];
-      const mesesReales = meses.filter(m => m.monto > 0);
-      if (mesesReales.length > 0) {
-        container.innerHTML = mesesReales.map(m => {
-          const ok = m.estado && !m.estado.includes('ahorrando') && m.estado !== '';
-          return `<div class="row">
-            <div class="row-label">Mes ${m.mes}</div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <div class="row-value ${ok?'green':'amber'}">${fmtE(m.monto)}</div>
-              <span style="font-size:11px;padding:2px 8px;border-radius:6px;font-family:var(--mono);background:${ok?'var(--green-dim)':'var(--amber-dim)'};color:${ok?'var(--green)':'var(--amber)'}">
-                ${ok?'✅ ahorrado':'⏳ ahorrando'}
-              </span>
-            </div>
-          </div>`;
-        }).join('');
-      } else {
-        container.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:12px">Sin datos aún</div>';
-      }
-    }
-    // También actualiza Sparplan desde estrategia si viene en el mismo call
-    if (w.sparplanMes && w.sparplanSaldo > 0) {
-      const saldo = fmtE(w.sparplanSaldo, 2);
-      setEl('sp-mes-real',        w.sparplanMes);
-      setEl('sp-saldo-real',      saldo);
-      setEl('sp-mes-real-metas',  w.sparplanMes);
-      setEl('sp-saldo-real-metas',saldo);
-      const pctSP = Math.min(w.sparplanSaldo / 5000, 1) * 100;
-      setEl('prog-sp-txt', saldo + ' invertido');
-      setW('prog-sp', pctSP);
-    }
-  } catch(e) { console.log('Wohnung apply error:', e); }
-}
-async function loadWohnung() {
-  try { applyWohnung(await fetchGAS('estrategia')); }
-  catch(e) { console.log('Wohnung error:', e); }
-}
-
 // ═══ SPARPLAN REAL ═══
 function applySparplanReal(d) {
   if (!d || d.error) return;
@@ -967,7 +846,7 @@ function applySparplanReal(d) {
     // Resumen - barra de progreso (meta referencial 5000€ = 1 año a 500€)
     const metaSP = 5000;
     const pctSP  = Math.min(saldoN / metaSP, 1) * 100;
-    setEl('prog-sp-txt', saldo + ' invertido');
+    setEl('prog-sp-txt', saldo + ' aportado');
     setW('prog-sp', pctSP);
   } catch(e) { console.log('Sparplan real apply error:', e); }
 }
@@ -986,7 +865,6 @@ async function loadDashboard() {
     if (!d || d.error) throw new Error(d && d.error ? d.error : 'Respuesta vacía del GAS');
     applyFE(d.fondoAbundancia);
     applyFondoFamiliar(d.fondoFamiliar);
-    applyWohnung(d.estrategia);
     applySparplanReal(d.sparplanReal);
     applyHistorial(d.seguimiento);
   } catch(e) {
@@ -1018,7 +896,7 @@ function initDonut() {
   donutInst=new Chart(canvas,{
     type:'doughnut',
     data:{
-      labels:['Sparplan','FE','Ramón','Sozialamt','Fijos','Variables'],
+      labels:['Altersvorsorge','FE','Ramón','Sozialamt','Fijos','Variables'],
       datasets:[{
         data:[100,100,200,392.79,195,245],
         backgroundColor:['#A78BFA','#2ECC8A','#F5A623','#5B8EFF','rgba(154,154,175,0.5)','#FF5E5E'],
@@ -1041,7 +919,9 @@ function updateSparplan() {
   const y=parseInt(document.getElementById('yr-range').value);
   setEl('sp-val', m+'€');
   setEl('yr-val', y+(y===1?' año':' años'));
-  const rate=0.07/12;
+  const r=parseFloat(document.getElementById('rate-range').value);
+  setEl('rate-val', r.toString().replace('.',',')+'%');
+  const rate=r/100/12;
   let fv=0; const yearly=[],invY=[];
   for(let i=0;i<y*12;i++){
     fv=(fv+m)*(1+rate);
