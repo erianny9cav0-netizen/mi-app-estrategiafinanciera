@@ -582,12 +582,38 @@ function categorize(item) {
 }
 
 // ═══ FETCH ═══
+// La clave de acceso se guarda solo en este navegador (nunca en el código).
+const KEY_STORAGE = 'gasAppKey';
+let keyPrompt = null;
+function getAppKey() {
+  const k = localStorage.getItem(KEY_STORAGE);
+  if (k) return Promise.resolve(k);
+  if (!keyPrompt) {
+    keyPrompt = new Promise(resolve => setTimeout(() => {
+      const v = (prompt('Introduce la clave de acceso de la app:') || '').trim();
+      if (v) localStorage.setItem(KEY_STORAGE, v);
+      keyPrompt = null;
+      resolve(v);
+    }, 0));
+  }
+  return keyPrompt;
+}
+
 async function fetchGAS(action) {
-  const res = await fetch(`${GAS_URL}?action=${action}&t=${Date.now()}`);
+  const key = await getAppKey();
+  if (!key) throw new Error('Falta la clave de acceso');
+  const url = `${GAS_URL}?action=${encodeURIComponent(action)}&key=${encodeURIComponent(key)}&t=${Date.now()}`;
+  const res = await fetch(url);
   if(!res.ok) throw new Error('HTTP '+res.status);
   const text = await res.text();
-  try { return JSON.parse(text); }
+  let data;
+  try { data = JSON.parse(text); }
   catch(e) { throw new Error('Respuesta inválida'); }
+  if (data && data.error === 'No autorizado') {
+    localStorage.removeItem(KEY_STORAGE);
+    throw new Error('Clave incorrecta. Toca ↻ Sync para introducirla de nuevo');
+  }
+  return data;
 }
 
 // ═══ LOAD GASTOS ═══
