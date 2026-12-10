@@ -5,7 +5,7 @@
    - "einpoint" = endpoint (URL de la implementación) del Google Apps Script.
    - "Codex", cuando se refiere a un archivo, = `Code.gs` (el script de Apps Script), no al agente.
 3. Estado del repositorio a 10.12.2026:
-   - `index.html` de este repositorio es ANTERIOR a las decisiones del traspaso: todavía muestra el Fondo de Abundancia en Trade Republic (100€/mes), el Sozialamt en el flujo y la Altersvorsorge como "por contratar". La versión vigente puede no estar subida; confirma con la usuaria antes de sobrescribir.
+   - `index.html` es la versión vigente (Wise Jar 150€, Altersvorsorge firmada, Fondo Familiar live). Siguen escritas a mano las etiquetas "1.482€" de la meta del Fondo de Abundancia (pendiente 4).
    - `Code.gs` (GAS v21) está en el repositorio. `mi_parte_gastos_compartidos.xlsx` aún no.
 4. Incoherencias detectadas en `Code.gs` (consultar antes de corregir):
    - `ALQUILER_POST_MUDANZA = 465`, pero el traspaso fija el Warmmiete real en 586€. Afecta a las metas 3m/6m del Fondo de Abundancia.
