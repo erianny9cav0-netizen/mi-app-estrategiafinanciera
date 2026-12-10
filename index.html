@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -526,6 +527,7 @@ const META_FAM   = 1000;
 // ═══ UTILS ═══
 const fmtE  = (n,d=0) => isNaN(n)?'—':n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+'€';
 const fmtD  = (n,d=0) => isNaN(n)?'—':n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+'$';
+const esc   = v => String(v??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const setEl = (id,v)  => { const e=document.getElementById(id); if(e) e.textContent=v; };
 const setW  = (id,p)  => { const e=document.getElementById(id); if(e) e.style.width=Math.min(Math.max(p,0),100)+'%'; };
 const show2 = (id,s)  => { const e=document.getElementById(id); if(e) e.style.display=s?'block':'none'; };
@@ -623,7 +625,7 @@ async function loadGastos() {
         const metaStr=meta>0?` / meta ${fmtE(meta)}`:'';
         return `<div class="cat-bar-wrap">
           <div class="cat-bar-header">
-            <span class="cat-bar-label"><span class="semaforo ${semClass}"></span>${c}</span>
+            <span class="cat-bar-label"><span class="semaforo ${semClass}"></span>${esc(c)}</span>
             <span class="cat-bar-val">${fmtE(v,2)}${metaStr}</span>
           </div>
           <div class="cat-bar"><div class="cat-bar-fill" style="width:${(v/totV*100).toFixed(1)}%;background:${barColor}"></div></div>
@@ -634,7 +636,7 @@ async function loadGastos() {
     document.getElementById('fijos-list').innerHTML =
       (d.fijos||[]).map(f=>`
         <div class="row">
-          <div class="row-label">${f.item}</div>
+          <div class="row-label">${esc(f.item)}</div>
           <div class="row-value">${fmtE(f.monto,2)}</div>
         </div>`).join('');
 
@@ -642,7 +644,7 @@ async function loadGastos() {
     document.getElementById('gastos-detalle').innerHTML =
       (d.variables||[]).map(g=>`
         <div class="gasto-item">
-          <div><div class="gi-desc">${g.item}</div><div class="gi-cat">${categorize(g.item)}</div></div>
+          <div><div class="gi-desc">${esc(g.item)}</div><div class="gi-cat">${esc(categorize(g.item))}</div></div>
           <div class="gi-amount">${fmtE(g.monto,2)}</div>
         </div>`).join('');
 
@@ -653,7 +655,7 @@ async function loadGastos() {
     show2('r-loading',false); show2('r-content',true);
     show2('g-loading',false); show2('g-error',true);
     document.getElementById('g-error').innerHTML =
-      `❌ Error: ${err.message}<br><small>Toca ↻ Sync para reintentar</small>`;
+      `❌ Error: ${esc(err.message)}<br><small>Toca ↻ Sync para reintentar</small>`;
     setTimeout(initDonut,50);
   }
 }
@@ -733,7 +735,7 @@ async function loadRamon() {
   } catch(err) {
     show2('ramon-loading',false);
     show2('ramon-error',true);
-    document.getElementById('ramon-error').innerHTML = `❌ ${err.message}`;
+    document.getElementById('ramon-error').innerHTML = `❌ ${esc(err.message)}`;
   }
 }
 
@@ -762,8 +764,8 @@ function applyHistorial(data) {
 
     // Items
     document.getElementById('hist-items').innerHTML = meses.map(m=>{
-      const tar    = m.tarReal||0;
-      const tarObj = m.tarObj||49.7;
+      const tar    = Number(m.tarReal)||0;
+      const tarObj = Number(m.tarObj)||49.7;
       const tarPct = Math.min(Math.max(tar/100,0),1)*100;
       const tarColor = tar>=tarObj?'var(--green)':tar>=tarObj*0.8?'var(--amber)':'var(--red)';
       const ahorroColor = (m.ahorro||0)>=0?'var(--green)':'var(--red)';
@@ -771,8 +773,8 @@ function applyHistorial(data) {
       const dGastColor = (m.deltaGast||0)<=0?'var(--green)':'var(--red)';
       return `<div class="hist-item">
         <div class="hist-header">
-          <div class="hist-mes">${m.mes}</div>
-          <div class="hist-fase">${m.fase||''}</div>
+          <div class="hist-mes">${esc(m.mes)}</div>
+          <div class="hist-fase">${esc(m.fase)}</div>
         </div>
         <div class="hist-grid">
           <div class="hist-cell">
@@ -822,7 +824,7 @@ async function loadHistorial() {
   } catch(err) {
     show2('hist-loading',false);
     show2('hist-error',true);
-    document.getElementById('hist-error').innerHTML=`❌ ${err.message}`;
+    document.getElementById('hist-error').innerHTML=`❌ ${esc(err.message)}`;
   }
 }
 
@@ -867,7 +869,7 @@ async function loadDashboard() {
     console.log('Dashboard error:', e);
     show2('hist-loading',false);
     show2('hist-error',true);
-    document.getElementById('hist-error').innerHTML = `❌ ${e.message}`;
+    document.getElementById('hist-error').innerHTML = `❌ ${esc(e.message)}`;
   }
 }
 
