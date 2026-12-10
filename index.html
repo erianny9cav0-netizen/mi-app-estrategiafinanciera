@@ -130,6 +130,9 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
 .tl-desc{font-size:13px;color:var(--text2);line-height:1.5}
 .section-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 10px}
 .section-label:first-child{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--surface2);color:var(--text2);border:1px solid var(--border2);border-radius:20px;padding:6px 14px;font-family:var(--mono);font-size:13px;cursor:pointer}
+.chip.active{background:var(--blue-dim);color:var(--blue);border-color:var(--blue)}
 .chart-container{position:relative;width:100%;height:200px;margin-top:12px}
 .loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;gap:12px;color:var(--text3);font-size:13px}
 .spinner{width:24px;height:24px;border:2px solid var(--surface3);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
@@ -208,7 +211,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
             <div class="prog-bar"><div class="prog-fill" id="prog-sp" style="width:0%;background:var(--purple)"></div></div>
           </div>
           <div class="prog-wrap">
-            <div class="prog-header"><span class="prog-label">Fondo Familiar <span class="badge badge-red" style="font-size:10px">desde Nov</span></span><span class="prog-nums" id="prog-fam-txt">0€ / 1.000€</span></div>
+            <div class="prog-header"><span class="prog-label">Fondo Familiar <span class="badge badge-blue" style="font-size:10px">live</span></span><span class="prog-nums" id="prog-fam-txt">0€ / 1.000€</span></div>
             <div class="prog-bar"><div class="prog-fill" id="prog-fam" style="width:0%;background:var(--red)"></div></div>
           </div>
         </div>
@@ -217,11 +220,10 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="chart-container"><canvas id="donutChart"></canvas></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
             <span class="badge badge-purple">Altersvorsorge 100€</span>
-            <span class="badge badge-green">FE 100€</span>
+            <span class="badge badge-green">FE 150€</span>
             <span class="badge badge-amber">Ramón 200€</span>
-            <span class="badge badge-blue">Sozialamt 392,79€</span>
-            <span class="badge" style="background:rgba(154,154,175,0.12);color:var(--text2)">Fijos ~195€</span>
-            <span class="badge badge-red">Variables ~245€</span>
+            <span class="badge" style="background:rgba(154,154,175,0.12);color:var(--text2)">Fijos ~109€</span>
+            <span class="badge badge-red">Variables ~615€</span>
           </div>
         </div>
         <div class="card">
@@ -237,7 +239,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
               <div class="tl-dot" style="background:var(--green)"></div>
               <div class="tl-phase" style="color:var(--green)">✅ Completado</div>
               <div class="tl-period">Mar – Abr 2026</div>
-              <div class="tl-desc">Ahorro mensual activo · FE 100€ · Deuda Ramón 200€/mes</div>
+              <div class="tl-desc">Ahorro mensual activo · FE 150€ · Deuda Ramón 200€/mes</div>
             </div>
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--amber)"></div>
@@ -248,8 +250,8 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--blue)"></div>
               <div class="tl-phase" style="color:var(--blue)">Altersvorsorge</div>
-              <div class="tl-period">Por definir</div>
-              <div class="tl-desc">Contratar la Altersvorsorgeversicherung y activar el aporte mensual</div>
+              <div class="tl-period">Dic 2026</div>
+              <div class="tl-desc">Contrato firmado · aporte de 100€/mes en marcha</div>
             </div>
             <div class="tl-item">
               <div class="tl-dot" style="background:var(--purple)"></div>
@@ -297,13 +299,13 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         </div>
         <div class="flow-arrow">↓</div>
         <div class="flow-item">
-          <div class="flow-icon" style="background:var(--green-dim);color:var(--green)">TR</div>
-          <div class="flow-body"><div class="flow-name">Trade Republic — Tagesgeld</div><div class="flow-desc">Fondo de Abundancia · ~4% interés</div></div>
-          <div class="flow-amount" style="color:var(--green)">−100€</div>
+          <div class="flow-icon" style="background:var(--green-dim);color:var(--green)">WI</div>
+          <div class="flow-body"><div class="flow-name">Wise — Jar Abundancia</div><div class="flow-desc">Fondo de Abundancia · 150€/mes</div></div>
+          <div class="flow-amount" style="color:var(--green)">−150€</div>
         </div>
         <div class="flow-item">
           <div class="flow-icon" style="background:var(--purple-dim);color:var(--purple)">AV</div>
-          <div class="flow-body"><div class="flow-name">Altersvorsorgeversicherung</div><div class="flow-desc">Contrato por definir · reemplaza el Sparplan de TR</div></div>
+          <div class="flow-body"><div class="flow-name">Altersvorsorgeversicherung</div><div class="flow-desc">Stuttgarter FlexRente alpha+ · reemplaza el Sparplan de TR</div></div>
           <div class="flow-amount" style="color:var(--purple)">−100€</div>
         </div>
         <div class="flow-item">
@@ -313,23 +315,23 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         </div>
         <div class="flow-item">
           <div class="flow-icon" style="background:var(--blue-dim);color:var(--blue)">S</div>
-          <div class="flow-body"><div class="flow-name">Sozialamt vivienda</div><div class="flow-desc">Mes vencido · ago/sep/oct pendientes · tope 1 nov</div></div>
-          <div class="flow-amount" style="color:var(--blue)">−392,79€</div>
+          <div class="flow-body"><div class="flow-name">Sozialamt vivienda</div><div class="flow-desc">Solo octubre pendiente · esperando notificación</div></div>
+          <div class="flow-amount" style="color:var(--blue)">pendiente</div>
         </div>
         <div class="flow-item" style="background:var(--surface3);border-color:var(--border2)">
           <div class="flow-icon" style="background:var(--border);color:var(--text2)">=</div>
-          <div class="flow-body"><div class="flow-name">Resto en Sparkasse</div><div class="flow-desc">Fijos ~195€ + variables ~245€ + buffer</div></div>
+          <div class="flow-body"><div class="flow-name">Resto en Sparkasse</div><div class="flow-desc">Fijos ~109€ + variables ~615€ + buffer</div></div>
           <div class="flow-amount" id="fl-resto">~1.206€</div>
         </div>
       </div>
       <div class="card">
         <div class="card-title">Post-mudanza · Nov 2026+</div>
-        <div class="row"><div class="row-label">Sozialamt</div><div class="row-value green">Desaparece ✓</div></div>
+        <div class="row"><div class="row-label">Sozialamt</div><div class="row-value green">Solo octubre pendiente</div></div>
         <div class="row"><div class="row-label">Minijob liberado (357,50€)</div><div class="row-value">→ Altersvorsorge</div></div>
-        <div class="row"><div class="row-label">Altersvorsorge sube a</div><div class="row-value green">460-500€/mes</div></div>
+        <div class="row"><div class="row-label">Altersvorsorge sube a</div><div class="row-value green">360-400€/mes</div></div>
         <div class="row"><div class="row-label">Deuda Ramón</div><div class="row-value">200€/mes</div></div>
         <div class="row"><div class="row-label">🆕 Fondo Familiar</div><div class="row-value purple">50€/mes → Jar Familia</div></div>
-        <div class="row"><div class="row-label">Nuevo alquiler (50%)</div><div class="row-value">465€/mes</div></div>
+        <div class="row"><div class="row-label">Warmmiete (tu parte)</div><div class="row-value">586€/mes</div></div>
         <div class="row"><div class="row-label">DVB (transporte)</div><div class="row-value">63€/mes</div></div>
       </div>
     </div>
@@ -345,12 +347,27 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="prog-header"><span class="prog-label">Progreso real</span><span class="prog-nums" id="fe-prog-txt">— / 1.482€</span></div>
           <div class="prog-bar"><div class="prog-fill" id="fe-prog-fill" style="width:0%;background:var(--green)"></div></div>
         </div>
-        <div class="row"><div class="row-label">Saldo real Tagesgeld</div><div class="row-value green" id="fe-saldo">—</div></div>
+        <div class="row"><div class="row-label">Saldo real</div><div class="row-value green" id="fe-saldo">—</div></div>
         <div class="row"><div class="row-label">Meta mínima (3 meses)</div><div class="row-value">1.482€</div></div>
-        <div class="row"><div class="row-label">Aportación mensual</div><div class="row-value green">100€</div></div>
+        <div class="row"><div class="row-label">Aportación mensual</div><div class="row-value green">150€</div></div>
         <div class="row"><div class="row-label">Restante para meta</div><div class="row-value amber" id="fe-restante">—</div></div>
         <div class="row"><div class="row-label">Meses estimados</div><div class="row-value" id="fe-meses">—</div></div>
-        <div class="row"><div class="row-label">Dónde</div><div class="row-value">TR Tagesgeld ~4%</div></div>
+        <div class="row"><div class="row-label">Dónde</div><div class="row-value">Wise Jar</div></div>
+      </div>
+
+      <!-- FONDO FAMILIAR — datos reales del GAS -->
+      <div class="card">
+        <div class="card-title">Fondo Familiar <span class="badge badge-blue" style="font-size:10px">live</span></div>
+        <div class="prog-wrap" style="margin-bottom:16px">
+          <div class="prog-header"><span class="prog-label">Progreso real</span><span class="prog-nums" id="ff-prog-txt">— / 1.000€</span></div>
+          <div class="prog-bar"><div class="prog-fill" id="ff-prog-fill" style="width:0%;background:var(--purple)"></div></div>
+        </div>
+        <div class="row"><div class="row-label">Saldo ahorrado</div><div class="row-value green" id="ff-saldo">—</div></div>
+        <div class="row"><div class="row-label">Último mes registrado</div><div class="row-value blue" id="ff-mes">—</div></div>
+        <div class="row"><div class="row-label">Aportación mensual</div><div class="row-value green">50€</div></div>
+        <div class="row"><div class="row-label">Restante para meta</div><div class="row-value amber" id="ff-restante">—</div></div>
+        <div class="row"><div class="row-label">Meses estimados</div><div class="row-value" id="ff-meses">—</div></div>
+        <div class="row"><div class="row-label">Dónde</div><div class="row-value">Wise Jar "Familia"</div></div>
       </div>
 
       <div class="section-label">Deudas</div>
@@ -371,12 +388,6 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="row"><div class="row-label">Pago mensual</div><div class="row-value amber">200€/mes</div></div>
           <div class="row"><div class="row-label">Meses restantes estimados</div><div class="row-value" id="ramon-meses">—</div></div>
           <div class="row"><div class="row-label">Sin interés</div><div class="badge badge-green">✅ Confirmado</div></div>
-
-          <!-- Historial de pagos -->
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-            <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Historial de pagos</div>
-            <div id="ramon-historial"></div>
-          </div>
         </div>
         <div id="ramon-error" class="error-box" style="display:none"></div>
       </div>
@@ -387,7 +398,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
         <div class="card-title">Altersvorsorgeversicherung <span class="badge badge-blue" style="font-size:10px">live</span></div>
         <div class="row"><div class="row-label">Último mes registrado</div><div class="row-value blue" id="sp-mes-real-metas">—</div></div>
         <div class="row"><div class="row-label">Saldo aportado acumulado</div><div class="row-value green" id="sp-saldo-real-metas">—</div></div>
-        <div class="row"><div class="row-label">Contrato</div><div class="badge badge-amber">por contratar</div></div>
+        <div class="row"><div class="row-label">Contrato</div><div class="badge badge-green">firmado</div></div>
       </div>
 
       <div class="section-label">Steuererklärung 2026</div>
@@ -419,46 +430,48 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
     <!-- ═══ ALTERSVORSORGE (id: sparplan) ═══ -->
     <div id="s-sparplan" class="section">
       <div class="card">
-        <div class="card-title">Calculadora Altersvorsorge</div>
-        <div class="calc-field">
-          <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Aportación mensual</label><span class="range-val" id="sp-val">100€</span></div>
-          <input type="range" min="50" max="600" step="10" value="100" id="sp-range" oninput="updateSparplan()">
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>50€</span><span>600€</span></div>
-        </div>
-        <div class="calc-field">
-          <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Años de inversión</label><span class="range-val" id="yr-val">10 años</span></div>
-          <input type="range" min="1" max="30" step="1" value="10" id="yr-range" oninput="updateSparplan()">
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>1 año</span><span>30 años</span></div>
-        </div>
-        <div class="calc-field">
-          <div class="range-row"><label style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500">Rendimiento anual (supuesto)</label><span class="range-val" id="rate-val">3%</span></div>
-          <input type="range" min="0" max="8" step="0.5" value="3" id="rate-range" oninput="updateSparplan()">
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>0%</span><span>8%</span></div>
-          <div style="font-size:11px;color:var(--text3);margin-top:6px">Supuesto editable: usa el rendimiento neto (tras costes) que indique tu oferta.</div>
+        <div class="card-title">FlexRente alpha+ — proyección real <span class="badge badge-green" style="font-size:10px">contrato firmado</span></div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em">Rendimiento anual del fondo (hipotético)</div>
+        <div class="chips" id="av-chips">
+          <button class="chip" data-r="0" onclick="avSel('0')">0%</button>
+          <button class="chip" data-r="2" onclick="avSel('2')">2%</button>
+          <button class="chip active" data-r="3" onclick="avSel('3')">3%</button>
+          <button class="chip" data-r="6" onclick="avSel('6')">6%</button>
+          <button class="chip" data-r="8" onclick="avSel('8')">8%</button>
         </div>
         <div class="calc-result">
           <div class="calc-result-grid">
-            <div><div class="cr-label">Invertido</div><div class="cr-value" style="color:var(--text2)" id="sp-invested">12.000€</div></div>
-            <div><div class="cr-label">Valor final</div><div class="cr-value" style="color:var(--green)" id="sp-final">17.409€</div></div>
+            <div><div class="cr-label">Capital al 01.10.2059</div><div class="cr-value" style="color:var(--green)" id="av-cap">—</div></div>
+            <div><div class="cr-label">Renta mensual de por vida</div><div class="cr-value" style="color:var(--blue)" id="av-rent">—</div></div>
           </div>
-          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
-            <div class="cr-label">Ganancia interés compuesto</div>
-            <div class="cr-value" style="color:var(--purple);font-size:22px;margin-top:4px" id="sp-gain">+5.409€</div>
+          <div class="calc-result-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <div><div class="cr-label">Total aportado (394 meses)</div><div class="cr-value" style="color:var(--text2)">39.400€</div></div>
+            <div><div class="cr-label">Capital − aportado</div><div class="cr-value" id="av-gain">—</div></div>
           </div>
         </div>
-        <div class="chart-container" style="height:160px;margin-top:16px"><canvas id="spChart"></canvas></div>
+        <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 4px">Evolución del Fondsguthaben</div>
+        <div class="chart-container" style="height:200px"><canvas id="avChart"></canvas></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:8px">Línea punteada: lo que has pagado acumulado. Valores de la oferta, sin garantía; el 3% no tiene serie anual en el documento.</div>
+        <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 4px">Renta mensual según escenario</div>
+        <div class="chart-container" style="height:160px"><canvas id="avRentChart"></canvas></div>
       </div>
       <div class="card">
-        <div class="card-title">Contrato — datos por definir</div>
-        <div class="row"><div class="row-label">Proveedor</div><div class="badge badge-amber">por elegir</div></div>
-        <div class="row"><div class="row-label">Tipo de contrato</div><div class="badge badge-amber">por definir</div></div>
-        <div class="row"><div class="row-label">Costes (Abschluss / gestión)</div><div class="badge badge-amber">comparar</div></div>
-        <div class="row"><div class="row-label">Garantía / rendimiento neto</div><div class="badge badge-amber">comparar</div></div>
+        <div class="card-title">Contrato — Stuttgarter</div>
+        <div class="row"><div class="row-label">Proveedor</div><div class="row-value">Stuttgarter Lebensversicherung</div></div>
+        <div class="row"><div class="row-label">Producto</div><div class="row-value">FlexRente alpha+ (Tarif 53oG)</div></div>
+        <div class="row"><div class="row-label">Fondo</div><div class="row-value">iShares Core MSCI World · 100%</div></div>
+        <div class="row"><div class="row-label">Inicio / Rentenbeginn</div><div class="row-value">01.12.2026 / 01.10.2059</div></div>
+        <div class="row"><div class="row-label">Cuota mensual<small>95,68€ renta + 4,32€ BUZ</small></div><div class="row-value green">100€</div></div>
+        <div class="row"><div class="row-label">Berufsunfähigkeit<small>exención de cuotas, espera 3 años</small></div><div class="badge badge-green">incluida</div></div>
+        <div class="row"><div class="row-label">Garantía<small>sin garantía de capital</small></div><div class="badge badge-amber">solo factor de renta</div></div>
+        <div class="row"><div class="row-label">Factor de renta<small>por cada 10.000€ de capital</small></div><div class="row-value">≥25,12€ (actual 29,37€)</div></div>
+        <div class="row"><div class="row-label">Costes<small>entrada 2,5% · gestión 9% de la cuota + 2,33%/año · fondo 0,20%</small></div><div class="row-value amber">0,9–3,5%/año</div></div>
+        <div class="row"><div class="row-label">Rescate<small>aviso: 50€ + hasta 10% si sales antes de los 62</small></div><div class="badge badge-amber">penalizado</div></div>
       </div>
       <div class="card">
         <div class="card-title">Estado actual</div>
         <div class="row"><div class="row-label">Cuenta Trade Republic<small>bloqueada por identificación</small></div><div class="badge badge-amber">no creada</div></div>
-        <div class="row"><div class="row-label">Altersvorsorgeversicherung<small>recibe el aporte del antiguo Sparplan</small></div><div class="badge badge-amber">por contratar</div></div>
+        <div class="row"><div class="row-label">FlexRente alpha+<small>inicio 01.12.2026 · 100€/mes</small></div><div class="badge badge-green">firmado</div></div>
       </div>
     </div>
 
@@ -481,18 +494,9 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="acc-info"><div class="acc-name">Wise — Jars</div><div class="acc-role">Cuenta de objetivos — cofre</div></div>
         </div>
         <div class="acc-body">
+          <div class="row"><div class="row-label">Jar Fondo de Abundancia<small>150€/mes</small></div><div class="row-value green" id="cuentas-fe">— / 1.482€</div></div>
           <div class="row"><div class="row-label">Jar Buffer<small>sobrantes → colchón</small></div><div class="row-value">permanente</div></div>
           <div class="row"><div class="row-label">Regla</div><div class="badge badge-green">Solo sacar para la meta</div></div>
-        </div>
-      </div>
-      <div class="acc-card" style="border-color:rgba(167,139,250,0.3)">
-        <div class="acc-header" style="background:rgba(167,139,250,0.06)">
-          <div class="acc-avatar" style="background:var(--purple-dim);color:var(--purple)">TR</div>
-          <div class="acc-info"><div class="acc-name">Trade Republic</div><div class="acc-role">Fondo de Abundancia (Tagesgeld)</div></div>
-        </div>
-        <div class="acc-body">
-          <div class="row"><div class="row-label">Tagesgeld (Abundancia)<small>100€/mes · ~4%</small></div><div class="row-value green" id="cuentas-fe">— / 1.482€</div></div>
-          <div class="row"><div class="row-label">Freistellungsauftrag</div><div class="badge badge-purple">1.000€/año</div></div>
         </div>
       </div>
       <div class="acc-card" style="border-color:rgba(167,139,250,0.3)">
@@ -501,7 +505,7 @@ body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-fam
           <div class="acc-info"><div class="acc-name">Altersvorsorgeversicherung</div><div class="acc-role">Ahorro a largo plazo — jubilación</div></div>
         </div>
         <div class="acc-body">
-          <div class="row"><div class="row-label">Estado</div><div class="badge badge-amber">por contratar</div></div>
+          <div class="row"><div class="row-label">Estado</div><div class="badge badge-green">firmado</div></div>
           <div class="row"><div class="row-label">Regla</div><div class="badge badge-green">No tocar hasta 2035+</div></div>
         </div>
       </div>
@@ -530,7 +534,7 @@ document.getElementById('live-date').textContent =
   new Date().toLocaleDateString('es-DE',{day:'2-digit',month:'short',year:'2-digit'});
 
 // ═══ NAV ═══
-let donutInst=null, spInst=null;
+let donutInst=null;
 function show(id,btn) {
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -689,6 +693,13 @@ function applyFondoFamiliar(fam) {
   const pct   = Math.min(saldo/META_FAM,1)*100;
   setEl('prog-fam-txt', fmtE(saldo,2)+' / '+fmtE(META_FAM));
   setW('prog-fam', pct);
+  setEl('ff-prog-txt', fmtE(saldo,2)+' / '+fmtE(META_FAM));
+  setW('ff-prog-fill', pct);
+  setEl('ff-saldo', fmtE(saldo,2));
+  setEl('ff-restante', fmtE(fam.restante||0,2));
+  setEl('ff-meses', (fam.mesesRestantes||0)+' meses');
+  const reales=(fam.historial||[]).filter(x=>/ahorrado/i.test(x.estado||''));
+  setEl('ff-mes', reales.length ? reales[reales.length-1].mes : '—');
 }
 async function loadFondoFamiliar() {
   try { applyFondoFamiliar(await fetchGAS('getFondoFamiliar')); }
@@ -716,21 +727,6 @@ async function loadRamon() {
     setEl('ramon-meses', (r.mesesRestantes||'—')+' meses');
     setEl('ramon-prog-txt', fmtD(r.totalPagadoUSD,2)+' pagados / '+fmtD(r.deudaOriginalUSD,2));
     setW('ramon-prog-fill', pagadoPct);
-
-    // Historial de pagos
-    const hist = r.historial||[];
-    document.getElementById('ramon-historial').innerHTML = hist.length===0
-      ? '<div style="color:var(--text3);font-size:13px;text-align:center;padding:12px">Sin pagos registrados aún</div>'
-      : hist.map(p=>`
-          <div class="pago-item">
-            <div>
-              <div class="gi-desc">${fmtD(p.montoUSD,2)} ${p.montoEUR>0?'/ '+fmtE(p.montoEUR,2):''}</div>
-              <div class="pago-fecha">${p.fecha}</div>
-            </div>
-            <div style="text-align:right">
-              <span class="pago-canal">${p.canal||'—'}</span>
-            </div>
-          </div>`).join('');
 
     show2('ramon-loading',false);
     show2('ramon-content',true);
@@ -896,10 +892,10 @@ function initDonut() {
   donutInst=new Chart(canvas,{
     type:'doughnut',
     data:{
-      labels:['Altersvorsorge','FE','Ramón','Sozialamt','Fijos','Variables'],
+      labels:['Altersvorsorge','FE','Ramón','Fijos','Variables'],
       datasets:[{
-        data:[100,100,200,392.79,195,245],
-        backgroundColor:['#A78BFA','#2ECC8A','#F5A623','#5B8EFF','rgba(154,154,175,0.5)','#FF5E5E'],
+        data:[100,150,200,109,615],
+        backgroundColor:['#A78BFA','#2ECC8A','#F5A623','rgba(154,154,175,0.5)','#FF5E5E'],
         borderWidth:0,hoverOffset:4
       }]
     },
@@ -914,41 +910,41 @@ function initDonut() {
 }
 
 // ═══ SPARPLAN ═══
+const AV={"yrs": [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059], "s0": [712, 1563, 2409, 3251, 4089, 5079, 6096, 7108, 8115, 9116, 10113, 11105, 12091, 13073, 14050, 15022, 15989, 16952, 17909, 18862, 19810, 20753, 21692, 22626, 23555, 24479, 25399, 26315, 27226, 28132, 29034, 29931, 30824], "s2": [719, 1593, 2480, 3380, 4294, 5380, 6514, 7665, 8832, 10018, 11221, 12442, 13682, 14940, 16216, 17512, 18827, 20162, 21517, 22892, 24288, 25704, 27142, 28601, 30082, 31585, 33111, 34659, 36231, 37826, 39445, 41088, 42756], "s6": [731, 1653, 2626, 3651, 4733, 6035, 7442, 8926, 10491, 12142, 13883, 15720, 17658, 19702, 21858, 24132, 26531, 29061, 31731, 34546, 37516, 40649, 43953, 47439, 51116, 54994, 59086, 63401, 67953, 72755, 77820, 83162, 88798], "s8": [738, 1684, 2700, 3793, 4967, 6392, 7957, 9638, 11446, 13389, 15476, 17721, 20132, 22724, 25510, 28505, 31723, 35181, 38899, 42894, 47188, 51803, 56763, 62094, 67824, 73982, 80600, 87714, 95359, 103576, 112407, 121899, 132100]};
+const AV_RES={'0':{cap:31433,rent:116},'2':{cap:43696,rent:161},'3':{cap:52039,rent:192},'6':{cap:91117,rent:336},'8':{cap:135785,rent:501}};
+const AV_COL={'0':'#8B8B9E','2':'#5B8EFF','6':'#A78BFA','8':'#2ECC8A'};
+let avSelR='3', avInst=null, avRentInst=null;
+function avSel(r){avSelR=r;updateSparplan();}
 function updateSparplan() {
-  const m=parseInt(document.getElementById('sp-range').value);
-  const y=parseInt(document.getElementById('yr-range').value);
-  setEl('sp-val', m+'€');
-  setEl('yr-val', y+(y===1?' año':' años'));
-  const r=parseFloat(document.getElementById('rate-range').value);
-  setEl('rate-val', r.toString().replace('.',',')+'%');
-  const rate=r/100/12;
-  let fv=0; const yearly=[],invY=[];
-  for(let i=0;i<y*12;i++){
-    fv=(fv+m)*(1+rate);
-    if((i+1)%12===0){yearly.push(Math.round(fv));invY.push(m*12*((i+1)/12));}
+  document.querySelectorAll('#av-chips .chip').forEach(c=>c.classList.toggle('active',c.dataset.r===avSelR));
+  const s=AV_RES[avSelR], paid=39400, diff=s.cap-paid;
+  setEl('av-cap', fmtE(s.cap));
+  setEl('av-rent', fmtE(s.rent)+'/mes');
+  const g=document.getElementById('av-gain');
+  g.textContent=(diff>=0?'+':'−')+fmtE(Math.abs(diff));
+  g.style.color=diff>=0?'var(--green)':'var(--red)';
+  const tick={color:'#5A5A6E',font:{size:11}};
+  const paidSeries=AV.yrs.map((y,i)=>100*(10+12*i));
+  const canvas=document.getElementById('avChart');
+  if(canvas){
+    if(avInst) avInst.destroy();
+    const ds=['0','2','6','8'].map(k=>({label:k+'%',data:AV['s'+k],borderColor:AV_COL[k],backgroundColor:AV_COL[k],borderWidth:k===avSelR?3:1.5,pointRadius:0,tension:.25}));
+    ds.push({label:'Aportado',data:paidSeries,borderColor:'#E8E8F0',borderDash:[5,4],borderWidth:1.5,pointRadius:0});
+    avInst=new Chart(canvas,{type:'line',data:{labels:AV.yrs,datasets:ds},options:{
+      responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,labels:{color:'#8B8B9E',boxWidth:10,font:{size:11}}}},
+      scales:{x:{grid:{display:false},ticks:{...tick,autoSkip:true,maxTicksLimit:7}},
+              y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{...tick,callback:v=>Math.round(v/1000)+'k'}}}}});
   }
-  setEl('sp-invested', fmtE(m*y*12));
-  setEl('sp-final',    fmtE(Math.round(fv)));
-  setEl('sp-gain',    '+'+fmtE(Math.round(fv-m*y*12)));
-  const canvas=document.getElementById('spChart');
-  if(!canvas) return;
-  if(spInst) spInst.destroy();
-  const labels=Array.from({length:y},(_,i)=>y<=10?'Año '+(i+1):(i+1)+'a');
-  spInst=new Chart(canvas,{
-    type:'bar',
-    data:{labels,datasets:[
-      {label:'Invertido',data:invY,backgroundColor:'rgba(91,142,255,0.3)',stack:'a',borderRadius:2},
-      {label:'Ganancia',data:yearly.map((v,i)=>Math.round(v-invY[i])),backgroundColor:'#A78BFA',stack:'a',borderRadius:2}
-    ]},
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        x:{stacked:true,grid:{display:false},ticks:{color:'#5A5A6E',font:{size:11},autoSkip:true,maxTicksLimit:8}},
-        y:{stacked:true,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#5A5A6E',font:{size:11},callback:v=>Math.round(v/1000)+'k'}}
-      }
-    }
-  });
+  const c2=document.getElementById('avRentChart');
+  if(c2){
+    if(avRentInst) avRentInst.destroy();
+    const ks=['0','2','3','6','8'];
+    avRentInst=new Chart(c2,{type:'bar',data:{labels:ks.map(k=>k+'%'),datasets:[{data:ks.map(k=>AV_RES[k].rent),
+      backgroundColor:ks.map(k=>k===avSelR?'#5B8EFF':'rgba(91,142,255,0.3)'),borderRadius:4}]},options:{
+      responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{grid:{display:false},ticks:tick},y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{...tick,callback:v=>v+'€'}}}}});
+  }
 }
 
 // ═══ INIT ═══
