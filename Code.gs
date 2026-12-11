@@ -142,10 +142,10 @@ function getSeguimientoMensual() {
 // mes vencido — ago/sep/oct pendientes, tope 1 nov), así que el gasto
 // esencial = Fijos + Variables (sin alquiler nuevo).
 // Desde la mudanza (>= Nov 2026, fecha tope real): se suma el Warmmiete
-// real (465€), porque Sozialamt ya no cubre la vivienda.
+// real (586€, tu parte), porque Sozialamt ya no cubre la vivienda.
 // Esto hace que las metas 3m/6m del Fondo de Abundancia se recalculen
 // solas cada mes, sin tocar código, cuando cambien Fijos/Variables reales.
-const ALQUILER_POST_MUDANZA = 465;
+const ALQUILER_POST_MUDANZA = 586;
 const FECHA_MUDANZA = new Date(2026, 10, 1); // 1 Nov 2026 (mes 10 = Noviembre, 0-indexado) — tope real de mudanza
 
 function getGastoEsencialMensual() {
