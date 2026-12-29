@@ -114,7 +114,7 @@ function getGastos() {
 }
 
 // ── ESTRATEGIA: SPARPLAN / ALTERSVORSORGE ────────────────
-// (Wohnung eliminado en v21: se lleva en el registro de gastos)
+// (Wohnung no se lee aquí: se lleva en el registro de gastos)
 function getEstrategia() {
   const ss = SpreadsheetApp.openById(ID_ESTRATEGIA);
 
