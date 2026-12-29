@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════
-// GAS COMPLETO v21 — ESTRATEGIA FINANCIERA ERIANNY
+// GAS COMPLETO v22 — ESTRATEGIA FINANCIERA ERIANNY
+// v22: alquiler 586€ y lectura de la pestaña "Altersvorsorge" (o "Sparplan ETF")
 // Sheet Estrategia: 1KZMGgNZ7rOW_3ZjaRP3p3BrTbR-I-tZb0SoPj0rwwWM
 // Sheet Gastos:     1-FT01OlP0THXdU7Yj3iZ1d3fVi2zXu0zOV8fNAq8lg4
 // ═══════════════════════════════════════════════════════
@@ -7,7 +8,37 @@
 const ID_ESTRATEGIA = '1KZMGgNZ7rOW_3ZjaRP3p3BrTbR-I-tZb0SoPj0rwwWM';
 const ID_GASTOS     = '1-FT01OlP0THXdU7Yj3iZ1d3fVi2zXu0zOV8fNAq8lg4';
 
+// ═══ CONTROL DE ACCESO ═══
+// La clave vive en Configuración del proyecto > Propiedades de la secuencia de
+// comandos, con el nombre APP_KEY. No la escriba en este archivo.
+
 function doGet(e) {
+  if (!claveValida_(e)) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ error: 'No autorizado' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return responder_(e);
+}
+
+function claveValida_(e) {
+  const esperada = PropertiesService.getScriptProperties().getProperty('APP_KEY');
+  const recibida = e && e.parameter && e.parameter.key;
+  if (!esperada || !recibida) return false; // Sin clave configurada se deniega todo
+  const hash = t => Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8).join(',');
+  return hash(recibida) === hash(esperada);
+}
+
+// Ejecútela una sola vez desde el editor. Si ya existe una clave, no la cambia.
+function crearClave() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('APP_KEY')) {
+    props.setProperty('APP_KEY', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
+  }
+}
+
+function responder_(e) {
   const action = e.parameter.action || 'gastos';
   let result;
   try {
