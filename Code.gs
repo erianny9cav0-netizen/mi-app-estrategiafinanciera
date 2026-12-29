@@ -87,9 +87,9 @@ function getGastos() {
 function getEstrategia() {
   const ss = SpreadsheetApp.openById(ID_ESTRATEGIA);
 
-  // Sparplan ETF — col L=mes, col M=saldo
+  // Pestaña Altersvorsorge (antes "Sparplan ETF") — col L=mes, col M=saldo
   let sparplanMes = '', sparplanSaldo = 0;
-  const wsSP = ss.getSheetByName('Sparplan ETF');
+  const wsSP = getHojaAltersvorsorge(ss);
   if (wsSP) {
     const lastRow = wsSP.getLastRow();
     if (lastRow >= 1) {
@@ -325,8 +325,8 @@ function getDeudaRamon() {
 // ── SPARPLAN REAL ─────────────────────────────────────────
 function getSparplanReal() {
   const ss = SpreadsheetApp.openById(ID_ESTRATEGIA);
-  const ws = ss.getSheetByName('Sparplan ETF');
-  if (!ws) return { error: 'Pestaña Sparplan ETF no encontrada' };
+  const ws = getHojaAltersvorsorge(ss);
+  if (!ws) return { error: 'Pestaña Altersvorsorge no encontrada' };
   const lastRow = ws.getLastRow();
   let mesReal = '', saldoReal = 0, totalAcum = 0;
   const data = ws.getRange(1, 12, lastRow, 2).getValues();
@@ -351,6 +351,10 @@ function getResumenCompleto() {
 }
 
 // ── HELPERS ──────────────────────────────────────────────
+// Acepta el nombre nuevo y el antiguo, para poder renombrar la pestaña sin romper la app.
+function getHojaAltersvorsorge(ss) {
+  return ss.getSheetByName('Altersvorsorge') || ss.getSheetByName('Sparplan ETF');
+}
 function parseMoney(val) {
   if (typeof val === 'number') return Math.round(val * 100) / 100;
   let s = (val || '').toString().replace(/[^0-9.,-]/g, '');
